@@ -1,0 +1,657 @@
+classdef Equation_Root_Finder < matlab.apps.AppBase
+
+    % Properties that correspond to app components
+    properties (Access = public)
+        UIFigure                     matlab.ui.Figure
+        ResultEditField              matlab.ui.control.EditField
+        ResultEditFieldLabel         matlab.ui.control.Label
+        SecondInitialGuessLabel      matlab.ui.control.Label
+        FirstInitialGuessLabel       matlab.ui.control.Label
+        BEditField                   matlab.ui.control.NumericEditField
+        BEditFieldLabel              matlab.ui.control.Label
+        AEditField                   matlab.ui.control.NumericEditField
+        AEditFieldLabel              matlab.ui.control.Label
+        abs_Button                   matlab.ui.control.Button
+        tanh_Button                  matlab.ui.control.Button
+        cosh_Button                  matlab.ui.control.Button
+        sinh_Button                  matlab.ui.control.Button
+        tan_Button                   matlab.ui.control.Button
+        cos_Button                   matlab.ui.control.Button
+        sin_Button                   matlab.ui.control.Button
+        RParenthesis_Button          matlab.ui.control.Button
+        LParenthesis_Button          matlab.ui.control.Button
+        log10_Button                 matlab.ui.control.Button
+        ln_Button                    matlab.ui.control.Button
+        pi__Button                   matlab.ui.control.Button
+        dot_Button                   matlab.ui.control.Button
+        Backspace_Button             matlab.ui.control.Button
+        e_Button                     matlab.ui.control.Button
+        x__Button                    matlab.ui.control.Button
+        Exponent_Button              matlab.ui.control.Button
+        Sqrt_Button                  matlab.ui.control.Button
+        Divide_Button                matlab.ui.control.Button
+        Multiply_Button              matlab.ui.control.Button
+        Minus_Button                 matlab.ui.control.Button
+        Plus_Button                  matlab.ui.control.Button
+        Equate_Button                matlab.ui.control.Button
+        AC_Button                    matlab.ui.control.Button
+        Zero_Button                  matlab.ui.control.Button
+        Nine_Button                  matlab.ui.control.Button
+        Eight_Button                 matlab.ui.control.Button
+        Seven_Button                 matlab.ui.control.Button
+        Six_Button                   matlab.ui.control.Button
+        Five_Button                  matlab.ui.control.Button
+        Four_Button                  matlab.ui.control.Button
+        Three_Button                 matlab.ui.control.Button
+        Two_Button                   matlab.ui.control.Button
+        One_Button                   matlab.ui.control.Button
+        Button                       matlab.ui.control.Button
+        EquationRootFinderLabel      matlab.ui.control.Label
+        EnterEquationEditField       matlab.ui.control.EditField
+        EnterEquationEditFieldLabel  matlab.ui.control.Label
+    end
+
+    % Callbacks that handle component events
+    methods (Access = private)
+
+        % Button pushed function: One_Button
+        function One_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "1");
+        end
+
+        % Button pushed function: Two_Button
+        function Two_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "2");
+        end
+
+        % Button pushed function: Three_Button
+        function Three_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "3");
+        end
+
+        % Button pushed function: Four_Button
+        function Four_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "4");
+        end
+
+        % Button pushed function: Five_Button
+        function Five_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "5");
+        end
+
+        % Button pushed function: Six_Button
+        function Six_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "6");
+        end
+
+        % Button pushed function: Seven_Button
+        function Seven_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "7");
+        end
+
+        % Button pushed function: Eight_Button
+        function Eight_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "8");
+        end
+
+        % Button pushed function: Nine_Button
+        function Nine_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "9");
+        end
+
+        % Button pushed function: Zero_Button
+        function Zero_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "0");
+        end
+
+        % Button pushed function: dot_Button
+        function dot_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + ".");
+        end
+
+        % Button pushed function: AC_Button
+        function AC_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = "";
+            app.AEditField.Value = 0.5;
+            app.BEditField.Value = 1;
+            app.ResultEditField.Value = "";
+        end
+
+        % Button pushed function: Backspace_Button
+        function Backspace_ButtonPushed(app, event)
+            currentValue = app.EnterEquationEditField.Value;
+            
+            % Check if empty
+            if ~isempty(currentValue)
+                % Delete last character
+                app.EnterEquationEditField.Value = currentValue(1:end-1);
+            end
+        end
+
+        % Button pushed function: Plus_Button
+        function Plus_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "+");
+        end
+
+        % Button pushed function: Minus_Button
+        function Minus_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "-");
+        end
+
+        % Button pushed function: Multiply_Button
+        function Multiply_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "*");
+        end
+
+        % Button pushed function: Divide_Button
+        function Divide_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "/");
+        end
+
+        % Button pushed function: Sqrt_Button
+        function Sqrt_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "sqrt(");
+        end
+
+        % Button pushed function: Exponent_Button
+        function Exponent_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "^(");
+        end
+
+        % Button pushed function: x__Button
+        function x__ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "x");
+        end
+
+        % Button pushed function: e_Button
+        function e_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "exp(");
+        end
+
+        % Button pushed function: pi__Button
+        function pi__ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "pi");
+        end
+
+        % Button pushed function: ln_Button
+        function ln_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "log(");
+        end
+
+        % Button pushed function: log10_Button
+        function log10_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + ".log10(");
+        end
+
+        % Button pushed function: LParenthesis_Button
+        function LParenthesis_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "(");
+        end
+
+        % Button pushed function: RParenthesis_Button
+        function RParenthesis_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + ")");
+        end
+
+        % Button pushed function: sin_Button
+        function sin_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "sin(");
+        end
+
+        % Button pushed function: cos_Button
+        function cos_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "cos(");
+        end
+
+        % Button pushed function: tan_Button
+        function tan_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "tan(");
+        end
+
+        % Button pushed function: sinh_Button
+        function sinh_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + ".sinh(");
+        end
+
+        % Button pushed function: cosh_Button
+        function cosh_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "cosh(");
+        end
+
+        % Button pushed function: tanh_Button
+        function tanh_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "tanh(");
+        end
+
+        % Button pushed function: abs_Button
+        function abs_ButtonPushed(app, event)
+            app.EnterEquationEditField.Value = append(app.EnterEquationEditField.Value + "abs(");
+        end
+
+        % Button pushed function: Equate_Button
+        function Equate_ButtonPushed(app, event)
+            % Retrieve equation
+            eqn = app.EnterEquationEditField.Value;
+            
+            % Error handling
+            try
+                % Convert equation into function
+                f = @(x) eval(eqn);
+                % test the function
+                f(1);
+            catch ME
+                uialert(app.UIFigure, ...
+                    "Invalid equation. Please check your input.", ...
+                    "Input Error", ...
+                    "Icon","warning");
+                return
+            end
+            
+            % Initialize xi_prev & xi
+            xi_prev = app.AEditField.Value;
+            xi = app.BEditField.Value;
+            
+            err = 1;
+            % Set limit to finding roots
+            counter = 0;
+            
+            % Run root finding code
+            while err > 0.00001 && counter ~= 50
+                xi_next = xi - (f(xi) * (xi - xi_prev))/(f(xi) - f(xi_prev));
+                err = abs((xi_next - xi)/xi_next)*100;
+                xi_prev = xi;
+                xi = xi_next;
+                counter = counter + 1;
+            end
+            if counter == 50
+                app.ResultEditField.Value = "Failed to find root.";
+            else
+                app.ResultEditField.Value = "X = " + xi;
+            end
+
+        end
+    end
+
+    % Component initialization
+    methods (Access = private)
+
+        % Create UIFigure and components
+        function createComponents(app)
+
+            % Create UIFigure and hide until all components are created
+            app.UIFigure = uifigure('Visible', 'off');
+            app.UIFigure.Color = [0.5882 0.7137 0.8784];
+            app.UIFigure.Position = [100 100 425 575];
+            app.UIFigure.Name = 'MATLAB App';
+
+            % Create EnterEquationEditFieldLabel
+            app.EnterEquationEditFieldLabel = uilabel(app.UIFigure);
+            app.EnterEquationEditFieldLabel.HorizontalAlignment = 'right';
+            app.EnterEquationEditFieldLabel.Position = [18 460 85 22];
+            app.EnterEquationEditFieldLabel.Text = 'Enter Equation';
+
+            % Create EnterEquationEditField
+            app.EnterEquationEditField = uieditfield(app.UIFigure, 'text');
+            app.EnterEquationEditField.Editable = 'off';
+            app.EnterEquationEditField.Position = [118 449 292 43];
+
+            % Create EquationRootFinderLabel
+            app.EquationRootFinderLabel = uilabel(app.UIFigure);
+            app.EquationRootFinderLabel.HorizontalAlignment = 'center';
+            app.EquationRootFinderLabel.FontSize = 40;
+            app.EquationRootFinderLabel.Position = [18 508 392 53];
+            app.EquationRootFinderLabel.Text = 'Equation Root Finder';
+
+            % Create Button
+            app.Button = uibutton(app.UIFigure, 'push');
+            app.Button.Position = [-212 604 2 2];
+
+            % Create One_Button
+            app.One_Button = uibutton(app.UIFigure, 'push');
+            app.One_Button.ButtonPushedFcn = createCallbackFcn(app, @One_ButtonPushed, true);
+            app.One_Button.FontSize = 15;
+            app.One_Button.FontWeight = 'bold';
+            app.One_Button.Position = [20 65 70 40];
+            app.One_Button.Text = '1';
+
+            % Create Two_Button
+            app.Two_Button = uibutton(app.UIFigure, 'push');
+            app.Two_Button.ButtonPushedFcn = createCallbackFcn(app, @Two_ButtonPushed, true);
+            app.Two_Button.FontSize = 15;
+            app.Two_Button.FontWeight = 'bold';
+            app.Two_Button.Position = [100 65 70 40];
+            app.Two_Button.Text = '2';
+
+            % Create Three_Button
+            app.Three_Button = uibutton(app.UIFigure, 'push');
+            app.Three_Button.ButtonPushedFcn = createCallbackFcn(app, @Three_ButtonPushed, true);
+            app.Three_Button.FontSize = 15;
+            app.Three_Button.FontWeight = 'bold';
+            app.Three_Button.Position = [180 65 70 40];
+            app.Three_Button.Text = '3';
+
+            % Create Four_Button
+            app.Four_Button = uibutton(app.UIFigure, 'push');
+            app.Four_Button.ButtonPushedFcn = createCallbackFcn(app, @Four_ButtonPushed, true);
+            app.Four_Button.FontSize = 15;
+            app.Four_Button.FontWeight = 'bold';
+            app.Four_Button.Position = [20 115 70 40];
+            app.Four_Button.Text = '4';
+
+            % Create Five_Button
+            app.Five_Button = uibutton(app.UIFigure, 'push');
+            app.Five_Button.ButtonPushedFcn = createCallbackFcn(app, @Five_ButtonPushed, true);
+            app.Five_Button.FontSize = 15;
+            app.Five_Button.FontWeight = 'bold';
+            app.Five_Button.Position = [100 115 70 40];
+            app.Five_Button.Text = '5';
+
+            % Create Six_Button
+            app.Six_Button = uibutton(app.UIFigure, 'push');
+            app.Six_Button.ButtonPushedFcn = createCallbackFcn(app, @Six_ButtonPushed, true);
+            app.Six_Button.FontSize = 15;
+            app.Six_Button.FontWeight = 'bold';
+            app.Six_Button.Position = [180 115 70 40];
+            app.Six_Button.Text = '6';
+
+            % Create Seven_Button
+            app.Seven_Button = uibutton(app.UIFigure, 'push');
+            app.Seven_Button.ButtonPushedFcn = createCallbackFcn(app, @Seven_ButtonPushed, true);
+            app.Seven_Button.FontSize = 15;
+            app.Seven_Button.FontWeight = 'bold';
+            app.Seven_Button.Position = [20 165 70 40];
+            app.Seven_Button.Text = '7';
+
+            % Create Eight_Button
+            app.Eight_Button = uibutton(app.UIFigure, 'push');
+            app.Eight_Button.ButtonPushedFcn = createCallbackFcn(app, @Eight_ButtonPushed, true);
+            app.Eight_Button.FontSize = 15;
+            app.Eight_Button.FontWeight = 'bold';
+            app.Eight_Button.Position = [100 165 70 40];
+            app.Eight_Button.Text = '8';
+
+            % Create Nine_Button
+            app.Nine_Button = uibutton(app.UIFigure, 'push');
+            app.Nine_Button.ButtonPushedFcn = createCallbackFcn(app, @Nine_ButtonPushed, true);
+            app.Nine_Button.FontSize = 15;
+            app.Nine_Button.FontWeight = 'bold';
+            app.Nine_Button.Position = [180 165 70 40];
+            app.Nine_Button.Text = '9';
+
+            % Create Zero_Button
+            app.Zero_Button = uibutton(app.UIFigure, 'push');
+            app.Zero_Button.ButtonPushedFcn = createCallbackFcn(app, @Zero_ButtonPushed, true);
+            app.Zero_Button.FontSize = 15;
+            app.Zero_Button.FontWeight = 'bold';
+            app.Zero_Button.Position = [20 15 70 40];
+            app.Zero_Button.Text = '0';
+
+            % Create AC_Button
+            app.AC_Button = uibutton(app.UIFigure, 'push');
+            app.AC_Button.ButtonPushedFcn = createCallbackFcn(app, @AC_ButtonPushed, true);
+            app.AC_Button.FontSize = 25;
+            app.AC_Button.FontWeight = 'bold';
+            app.AC_Button.Position = [180 15 70 40];
+            app.AC_Button.Text = 'AC';
+
+            % Create Equate_Button
+            app.Equate_Button = uibutton(app.UIFigure, 'push');
+            app.Equate_Button.ButtonPushedFcn = createCallbackFcn(app, @Equate_ButtonPushed, true);
+            app.Equate_Button.FontSize = 15;
+            app.Equate_Button.FontWeight = 'bold';
+            app.Equate_Button.Position = [340 15 70 40];
+            app.Equate_Button.Text = '=';
+
+            % Create Plus_Button
+            app.Plus_Button = uibutton(app.UIFigure, 'push');
+            app.Plus_Button.ButtonPushedFcn = createCallbackFcn(app, @Plus_ButtonPushed, true);
+            app.Plus_Button.FontSize = 15;
+            app.Plus_Button.FontWeight = 'bold';
+            app.Plus_Button.Position = [260 65 70 40];
+            app.Plus_Button.Text = '+';
+
+            % Create Minus_Button
+            app.Minus_Button = uibutton(app.UIFigure, 'push');
+            app.Minus_Button.ButtonPushedFcn = createCallbackFcn(app, @Minus_ButtonPushed, true);
+            app.Minus_Button.FontSize = 15;
+            app.Minus_Button.FontWeight = 'bold';
+            app.Minus_Button.Position = [340 65 70 40];
+            app.Minus_Button.Text = '-';
+
+            % Create Multiply_Button
+            app.Multiply_Button = uibutton(app.UIFigure, 'push');
+            app.Multiply_Button.ButtonPushedFcn = createCallbackFcn(app, @Multiply_ButtonPushed, true);
+            app.Multiply_Button.FontSize = 15;
+            app.Multiply_Button.FontWeight = 'bold';
+            app.Multiply_Button.Position = [260 115 70 40];
+            app.Multiply_Button.Text = '*';
+
+            % Create Divide_Button
+            app.Divide_Button = uibutton(app.UIFigure, 'push');
+            app.Divide_Button.ButtonPushedFcn = createCallbackFcn(app, @Divide_ButtonPushed, true);
+            app.Divide_Button.FontSize = 15;
+            app.Divide_Button.FontWeight = 'bold';
+            app.Divide_Button.Position = [340 115 70 40];
+            app.Divide_Button.Text = '÷';
+
+            % Create Sqrt_Button
+            app.Sqrt_Button = uibutton(app.UIFigure, 'push');
+            app.Sqrt_Button.ButtonPushedFcn = createCallbackFcn(app, @Sqrt_ButtonPushed, true);
+            app.Sqrt_Button.FontSize = 15;
+            app.Sqrt_Button.FontWeight = 'bold';
+            app.Sqrt_Button.Position = [260 165 70 40];
+            app.Sqrt_Button.Text = '√';
+
+            % Create Exponent_Button
+            app.Exponent_Button = uibutton(app.UIFigure, 'push');
+            app.Exponent_Button.ButtonPushedFcn = createCallbackFcn(app, @Exponent_ButtonPushed, true);
+            app.Exponent_Button.FontSize = 15;
+            app.Exponent_Button.FontWeight = 'bold';
+            app.Exponent_Button.Position = [340 165 70 40];
+            app.Exponent_Button.Text = 'x^(☐)';
+
+            % Create x__Button
+            app.x__Button = uibutton(app.UIFigure, 'push');
+            app.x__Button.ButtonPushedFcn = createCallbackFcn(app, @x__ButtonPushed, true);
+            app.x__Button.FontSize = 15;
+            app.x__Button.FontWeight = 'bold';
+            app.x__Button.Position = [20 215 50 30];
+            app.x__Button.Text = 'x';
+
+            % Create e_Button
+            app.e_Button = uibutton(app.UIFigure, 'push');
+            app.e_Button.ButtonPushedFcn = createCallbackFcn(app, @e_ButtonPushed, true);
+            app.e_Button.FontSize = 15;
+            app.e_Button.FontWeight = 'bold';
+            app.e_Button.Position = [80 215 50 30];
+            app.e_Button.Text = 'e';
+
+            % Create Backspace_Button
+            app.Backspace_Button = uibutton(app.UIFigure, 'push');
+            app.Backspace_Button.ButtonPushedFcn = createCallbackFcn(app, @Backspace_ButtonPushed, true);
+            app.Backspace_Button.FontSize = 15;
+            app.Backspace_Button.FontWeight = 'bold';
+            app.Backspace_Button.Position = [260 15 70 40];
+            app.Backspace_Button.Text = '⇐';
+
+            % Create dot_Button
+            app.dot_Button = uibutton(app.UIFigure, 'push');
+            app.dot_Button.ButtonPushedFcn = createCallbackFcn(app, @dot_ButtonPushed, true);
+            app.dot_Button.FontSize = 25;
+            app.dot_Button.FontWeight = 'bold';
+            app.dot_Button.Position = [100 15 70 40];
+            app.dot_Button.Text = '.';
+
+            % Create pi__Button
+            app.pi__Button = uibutton(app.UIFigure, 'push');
+            app.pi__Button.ButtonPushedFcn = createCallbackFcn(app, @pi__ButtonPushed, true);
+            app.pi__Button.FontSize = 15;
+            app.pi__Button.FontWeight = 'bold';
+            app.pi__Button.Position = [140 215 50 30];
+            app.pi__Button.Text = 'π';
+
+            % Create ln_Button
+            app.ln_Button = uibutton(app.UIFigure, 'push');
+            app.ln_Button.ButtonPushedFcn = createCallbackFcn(app, @ln_ButtonPushed, true);
+            app.ln_Button.FontSize = 15;
+            app.ln_Button.FontWeight = 'bold';
+            app.ln_Button.Position = [200 215 50 30];
+            app.ln_Button.Text = {'ln'; ''};
+
+            % Create log10_Button
+            app.log10_Button = uibutton(app.UIFigure, 'push');
+            app.log10_Button.ButtonPushedFcn = createCallbackFcn(app, @log10_ButtonPushed, true);
+            app.log10_Button.FontSize = 15;
+            app.log10_Button.FontWeight = 'bold';
+            app.log10_Button.Position = [260 215 50 30];
+            app.log10_Button.Text = {'log'; ''};
+
+            % Create LParenthesis_Button
+            app.LParenthesis_Button = uibutton(app.UIFigure, 'push');
+            app.LParenthesis_Button.ButtonPushedFcn = createCallbackFcn(app, @LParenthesis_ButtonPushed, true);
+            app.LParenthesis_Button.FontSize = 15;
+            app.LParenthesis_Button.FontWeight = 'bold';
+            app.LParenthesis_Button.Position = [320 215 40 30];
+            app.LParenthesis_Button.Text = '(';
+
+            % Create RParenthesis_Button
+            app.RParenthesis_Button = uibutton(app.UIFigure, 'push');
+            app.RParenthesis_Button.ButtonPushedFcn = createCallbackFcn(app, @RParenthesis_ButtonPushed, true);
+            app.RParenthesis_Button.FontSize = 15;
+            app.RParenthesis_Button.FontWeight = 'bold';
+            app.RParenthesis_Button.Position = [370 215 40 30];
+            app.RParenthesis_Button.Text = ')';
+
+            % Create sin_Button
+            app.sin_Button = uibutton(app.UIFigure, 'push');
+            app.sin_Button.ButtonPushedFcn = createCallbackFcn(app, @sin_ButtonPushed, true);
+            app.sin_Button.FontSize = 15;
+            app.sin_Button.FontWeight = 'bold';
+            app.sin_Button.Position = [20 255 50 30];
+            app.sin_Button.Text = 'sin';
+
+            % Create cos_Button
+            app.cos_Button = uibutton(app.UIFigure, 'push');
+            app.cos_Button.ButtonPushedFcn = createCallbackFcn(app, @cos_ButtonPushed, true);
+            app.cos_Button.FontSize = 15;
+            app.cos_Button.FontWeight = 'bold';
+            app.cos_Button.Position = [80 255 50 30];
+            app.cos_Button.Text = 'cos';
+
+            % Create tan_Button
+            app.tan_Button = uibutton(app.UIFigure, 'push');
+            app.tan_Button.ButtonPushedFcn = createCallbackFcn(app, @tan_ButtonPushed, true);
+            app.tan_Button.FontSize = 15;
+            app.tan_Button.FontWeight = 'bold';
+            app.tan_Button.Position = [140 255 50 30];
+            app.tan_Button.Text = 'tan';
+
+            % Create sinh_Button
+            app.sinh_Button = uibutton(app.UIFigure, 'push');
+            app.sinh_Button.ButtonPushedFcn = createCallbackFcn(app, @sinh_ButtonPushed, true);
+            app.sinh_Button.FontSize = 15;
+            app.sinh_Button.FontWeight = 'bold';
+            app.sinh_Button.Position = [200 255 50 30];
+            app.sinh_Button.Text = 'sinh';
+
+            % Create cosh_Button
+            app.cosh_Button = uibutton(app.UIFigure, 'push');
+            app.cosh_Button.ButtonPushedFcn = createCallbackFcn(app, @cosh_ButtonPushed, true);
+            app.cosh_Button.FontSize = 15;
+            app.cosh_Button.FontWeight = 'bold';
+            app.cosh_Button.Position = [260 255 51 30];
+            app.cosh_Button.Text = 'cosh';
+
+            % Create tanh_Button
+            app.tanh_Button = uibutton(app.UIFigure, 'push');
+            app.tanh_Button.ButtonPushedFcn = createCallbackFcn(app, @tanh_ButtonPushed, true);
+            app.tanh_Button.FontSize = 15;
+            app.tanh_Button.FontWeight = 'bold';
+            app.tanh_Button.Position = [320 255 50 30];
+            app.tanh_Button.Text = {'tanh'; ''};
+
+            % Create abs_Button
+            app.abs_Button = uibutton(app.UIFigure, 'push');
+            app.abs_Button.ButtonPushedFcn = createCallbackFcn(app, @abs_ButtonPushed, true);
+            app.abs_Button.FontSize = 15;
+            app.abs_Button.FontWeight = 'bold';
+            app.abs_Button.Position = [375 255 35 30];
+            app.abs_Button.Text = 'abs';
+
+            % Create AEditFieldLabel
+            app.AEditFieldLabel = uilabel(app.UIFigure);
+            app.AEditFieldLabel.HorizontalAlignment = 'right';
+            app.AEditFieldLabel.FontWeight = 'bold';
+            app.AEditFieldLabel.Position = [80 417 25 22];
+            app.AEditFieldLabel.Text = 'A';
+
+            % Create AEditField
+            app.AEditField = uieditfield(app.UIFigure, 'numeric');
+            app.AEditField.FontWeight = 'bold';
+            app.AEditField.Position = [120 420 100 22];
+            app.AEditField.Value = 0.5;
+
+            % Create BEditFieldLabel
+            app.BEditFieldLabel = uilabel(app.UIFigure);
+            app.BEditFieldLabel.HorizontalAlignment = 'right';
+            app.BEditFieldLabel.FontWeight = 'bold';
+            app.BEditFieldLabel.Position = [81 390 25 22];
+            app.BEditFieldLabel.Text = 'B';
+
+            % Create BEditField
+            app.BEditField = uieditfield(app.UIFigure, 'numeric');
+            app.BEditField.FontWeight = 'bold';
+            app.BEditField.Position = [120 390 100 22];
+            app.BEditField.Value = 1;
+
+            % Create FirstInitialGuessLabel
+            app.FirstInitialGuessLabel = uilabel(app.UIFigure);
+            app.FirstInitialGuessLabel.Position = [226 418 98 22];
+            app.FirstInitialGuessLabel.Text = 'First Initial Guess';
+
+            % Create SecondInitialGuessLabel
+            app.SecondInitialGuessLabel = uilabel(app.UIFigure);
+            app.SecondInitialGuessLabel.Position = [226 390 115 22];
+            app.SecondInitialGuessLabel.Text = 'Second Initial Guess';
+
+            % Create ResultEditFieldLabel
+            app.ResultEditFieldLabel = uilabel(app.UIFigure);
+            app.ResultEditFieldLabel.HorizontalAlignment = 'right';
+            app.ResultEditFieldLabel.Position = [64 345 39 22];
+            app.ResultEditFieldLabel.Text = 'Result';
+
+            % Create ResultEditField
+            app.ResultEditField = uieditfield(app.UIFigure, 'text');
+            app.ResultEditField.Editable = 'off';
+            app.ResultEditField.Position = [118 334 292 43];
+
+            % Show the figure after all components are created
+            app.UIFigure.Visible = 'on';
+        end
+    end
+
+    % App creation and deletion
+    methods (Access = public)
+
+        % Construct app
+        function app = Equation_Root_Finder
+
+            % Create UIFigure and components
+            createComponents(app)
+
+            % Register the app with App Designer
+            registerApp(app, app.UIFigure)
+
+            if nargout == 0
+                clear app
+            end
+        end
+
+        % Code that executes before app deletion
+        function delete(app)
+
+            % Delete UIFigure when app is deleted
+            delete(app.UIFigure)
+        end
+    end
+end
